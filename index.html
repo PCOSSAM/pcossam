@@ -131,10 +131,29 @@
   html { scroll-behavior: smooth; }
 
   /* ── 블로그 섹션 ── */
-  #blog {
+  #blog, #kuggg {
     padding: 100px 40px;
     max-width: 1200px;
     margin: 0 auto;
+  }
+  #kuggg { scroll-margin-top: 72px; }
+  .kuggg-card-thumb { position: relative; overflow: hidden; }
+  .kuggg-card-thumb .kuggg-art { width: 100%; height: 100%; object-fit: cover; }
+  .kuggg-card-thumb .kuggg-logo {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 42%;
+    overflow: hidden;
+    background: #fff;
+  }
+  .kuggg-logo img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 145%;
+    max-width: none;
+    height: auto;
+    transform: translate(-50%, -50%);
   }
   .blog-grid {
     display: grid;
@@ -383,7 +402,7 @@
 
   @media (max-width: 900px) {
     .blog-grid, .blog-all-grid { grid-template-columns: repeat(2, 1fr); }
-    #blog, #blog-all { padding: 70px 20px; }
+    #blog, #blog-all, #kuggg { padding: 70px 20px; }
     .blog-modal { padding: 32px 24px; }
     .blog-modal-title { font-size: 20px; }
   }
@@ -1332,6 +1351,7 @@ section { position: relative; }
   <a href="#hero" class="nav-brand" style="font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:20px;letter-spacing:-0.5px;display:inline-flex;align-items:center;"><img src="assets/inline/pcossam-logo.png" alt="PCOSSAM 로고" style="height:28px;width:auto;object-fit:contain;vertical-align:middle;margin-right:6px;">PCOSSAM</a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#hot-courses" style="color:var(--gold);font-weight:700;" data-pcx="nav_ai_edu">AI 교육</a></li>
+    <li><a href="#kuggg" data-pcx="nav_kuggg">꾸그</a></li>
     <li><a href="/services/presentation-coaching.html" data-pcx="nav_presentation">발표 코칭</a></li>
     <li><a href="#hero-packages" data-pcx="nav_ax">AX 전환</a></li>
     <li><a href="#services" data-pcx="nav_services">서비스 & 비용</a></li>
@@ -3208,6 +3228,28 @@ document.querySelectorAll('.pc-clips .pc-player').forEach(function(el){
   </div>
 </section>
 
+<!-- KUGGG CLASSES -->
+<section id="kuggg" aria-labelledby="kuggg-title">
+  <h2 class="section-title" id="kuggg-title">꾸그 피코쌤AI</h2>
+  <p class="section-sub">꾸그에서 피코쌤과 함께 만든 AI 실습 작품과 수업 기록을 모았습니다.</p>
+
+  <div class="blog-grid">
+    <a class="blog-card" href="https://blog.naver.com/specskillscontents/224499569511" target="_blank" rel="noopener noreferrer">
+      <div class="blog-card-thumb kuggg-card-thumb">
+        <img class="kuggg-art" src="/blog/images/kuggg-ai-sticker-class.png" alt="옷과 신발을 바꿔 입은 스티커 캐릭터" loading="lazy">
+        <span class="kuggg-logo">
+          <img src="/blog/images/kuggg-logo.png" alt="꾸그" width="800" height="400" loading="lazy">
+        </span>
+      </div>
+      <div class="blog-card-body">
+        <h3 class="blog-card-title">내 사진으로 AI 캐릭터 만들기! 스티커 캐릭터부터 패션 코디까지</h3>
+        <div class="blog-card-desc">본인 사진을 스티커 스타일 캐릭터로 만들고, 키·몸무게·신발 사이즈를 반영해 다양한 옷과 신발로 코디한 수업입니다.</div>
+        <div class="blog-card-meta"><time datetime="2026-11-30">2026.11.30</time> · 네이버 블로그에서 보기 ↗</div>
+      </div>
+    </a>
+  </div>
+</section>
+
 <!-- BLOG -->
 <section id="blog">
   <div class="section-label">BLOG</div>
@@ -3216,13 +3258,13 @@ document.querySelectorAll('.pc-clips .pc-player').forEach(function(el){
 
   <div class="blog-grid" id="blog-featured">
 
-    <a class="blog-card" href="https://blog.naver.com/specskillscontents/224499569511" target="_blank" rel="noopener noreferrer">
-        <div class="blog-card-thumb" style="padding:0;overflow:hidden;"><img src="blog/images/ai-sticker-character-class.png" alt="스티커 스타일 AI 캐릭터와 다양한 패션 코디" style="width:100%;height:100%;object-fit:cover;display:block;" loading="eager"></div>
+    <a class="blog-card" href="blog/chatgpt-story.html">
+        <div class="blog-card-thumb" style="padding:0;overflow:hidden;"><img src="blog/images/chatgpt-story.jpg" alt="챗GPT 탄생 스토리" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy"></div>
         <div class="blog-card-body">
-          <div class="blog-card-category">꾸그 피코쌤AI</div>
-          <div class="blog-card-title">내 사진으로 AI 캐릭터 만들기! 스티커 캐릭터부터 패션 코디까지</div>
-          <div class="blog-card-desc">본인 사진을 스티커 스타일 캐릭터로 만들고, 키·몸무게·신발 사이즈를 반영해 다양한 옷과 신발로 코디한 수업 기록입니다.</div>
-          <div class="blog-card-meta">2026.11.30 · 네이버 블로그에서 보기 ↗</div>
+          <div class="blog-card-category">AI 문해력</div>
+          <div class="blog-card-title">챗GPT 탄생 스토리 — 왜 구글이 아니라 OpenAI였을까</div>
+          <div class="blog-card-desc">설계도를 그린 건 구글이었지만 사람처럼 대화하는 AI를 먼저 만든 건 OpenAI였다. 그 결정적 차이 하나.</div>
+          <div class="blog-card-meta">AI 문해력 · 피코쌤</div>
         </div>
       </a>
 
