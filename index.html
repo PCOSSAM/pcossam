@@ -1357,6 +1357,7 @@ section { position: relative; }
     <li><a href="#kuggg" data-pcx="nav_kuggg">초등AI</a></li>
     <li><a href="/services/presentation-coaching.html" data-pcx="nav_presentation">발표 코칭</a></li>
     <li><a href="#hero-packages" data-pcx="nav_ax">AX 전환</a></li>
+    <li><a href="#instagram" data-pcx="nav_automation">마케팅 자동화</a></li>
     <li><a href="#services" data-pcx="nav_services">서비스 & 비용</a></li>
     <li><a href="#about" data-pcx="nav_about">소개</a></li>
     <li><a href="/pcossam_en.html" style="font-weight:700;">EN</a></li>
@@ -1630,7 +1631,7 @@ section { position: relative; }
         <a class="pcnav-card" href="#lecture-clips-preview" data-pcx="grid_clips"><span class="k">강의 미리보기</span><b>강의 영상 1분 맛보기</b><span class="d">섭외 전에 실제 강의 장면부터 확인</span></a>
         <a class="pcnav-card" href="#wins" data-pcx="grid_wins"><span class="k">실적 · 후기</span><b>결과로 증명한 사례</b><span class="d">기업 교육 성과와 수강생 후기</span></a>
         <a class="pcnav-card sm" href="#free-resources" data-pcx="grid_free"><span class="ic" aria-hidden="true">🎁</span><b>무료 자료</b></a>
-        <a class="pcnav-card sm" href="#instagram" data-pcx="grid_instagram"><span class="ic" aria-hidden="true">📱</span><b>인스타그램</b></a>
+        <a class="pcnav-card sm" href="#instagram" data-pcx="grid_instagram"><span class="ic" aria-hidden="true">🤖</span><b>마케팅 자동화</b></a>
         <a class="pcnav-card sm" href="#blog" data-pcx="grid_blog"><span class="ic" aria-hidden="true">✍️</span><b>피코쌤의 글</b></a>
         <a class="pcnav-card sm" href="#faq" data-pcx="grid_faq"><span class="ic" aria-hidden="true">💬</span><b>자주 묻는 질문</b></a>
       </div>
@@ -1750,8 +1751,8 @@ section { position: relative; }
 </script>
 </section>
 
-<!-- 인스타그램 -->
-<section class="pc-insta" id="instagram">
+<!-- 마케팅 자동화 (인스타그램 운영 사례) -->
+<section class="pc-insta" id="instagram" aria-labelledby="automation-title">
 <style>
 .pc-insta{padding:80px 0;background:var(--black);color:var(--white)}
 .pc-insta .pi-wrap{max-width:1120px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px 48px;align-items:end}
@@ -1773,6 +1774,14 @@ section { position: relative; }
 .pc-insta .pi-btn:hover{opacity:.88}
 .pc-insta .pi-making{display:block;margin-top:14px;font-size:14px;font-weight:600;color:inherit;opacity:.8;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;max-width:100%;white-space:normal;word-break:keep-all}
 .pc-insta .pi-making:hover{opacity:1}
+.pc-insta .pi-flow{max-width:1120px;margin:40px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;list-style:none;counter-reset:pf}
+.pc-insta .pi-flow li{counter-increment:pf;background:#16202b;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px 14px;word-break:keep-all}
+.pc-insta .pi-flow li::before{content:counter(pf,decimal-leading-zero);display:block;font-size:12px;font-weight:800;color:var(--gold);margin-bottom:8px;letter-spacing:.05em}
+.pc-insta .pi-flow b{display:block;font-size:15px;color:var(--white);margin-bottom:6px;line-height:1.35}
+.pc-insta .pi-flow span{display:block;font-size:13px;line-height:1.55;color:rgba(250,250,248,.6)}
+.pc-insta .pi-note{max-width:1120px;margin:16px auto 0;padding:0 24px;font-size:14px;color:rgba(250,250,248,.55);word-break:keep-all}
+.pc-insta .pi-note a{color:var(--gold);font-weight:700}
+@media(max-width:1060px){.pc-insta .pi-flow{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){
   .pc-insta{padding:60px 0}
   .pc-insta .pi-wrap{grid-template-columns:1fr;gap:24px}
@@ -1781,13 +1790,14 @@ section { position: relative; }
   .pc-insta .pi-reel{flex:0 0 330px;scroll-snap-align:start}
   .pc-insta .pi-text{margin-top:0}
   .pc-insta h2{font-size:26px}
+  .pc-insta .pi-flow{grid-template-columns:repeat(2,1fr)}
 }
 </style>
   <div class="pi-wrap">
     <div class="pi-text">
-      <span class="eyebrow">Instagram</span>
-      <h2>강의장 밖의 피코쌤은<br>인스타그램에 있습니다</h2>
-      <p>AI 실무 팁과 발표·PPT 노하우를 1~2일에 한 번, 1분 안쪽의 릴스로 올립니다. 강의에서 다 못 한 이야기도 이곳에서 이어집니다.</p>
+      <span class="eyebrow">AI Marketing Automation</span>
+      <h2 id="automation-title">기획부터 게시까지,<br>클로드로 자동화한 인스타그램</h2>
+      <p>피코쌤의 인스타그램 릴스는 시리즈 기획부터 캐릭터, 대본, 더빙·효과음을 넣은 영상 제작, 예약 게시까지 전 과정을 클로드(Claude)로 자동화해 운영합니다. 아래 릴스가 그 결과물이고, 이 방식은 그대로 기업의 SNS 홍보 자동화에 옮길 수 있습니다.</p>
     </div>
     <div class="pi-side">
       <div class="pi-handle">
@@ -1798,6 +1808,15 @@ section { position: relative; }
       <a class="pi-making" href="/works/ai-agent-shorts.html" data-pcx="insta_making">「이직준비생 한대리」는 이렇게 만듭니다 →</a>
     </div>
   </div>
+  <ol class="pi-flow" aria-label="클로드 마케팅 자동화 6단계">
+    <li><b>시리즈 기획·구성</b><span>누구에게 무엇을 말할지 정하고 회차 흐름을 짭니다</span></li>
+    <li><b>캐릭터 개발</b><span>성격·말투·관계가 살아 있는 고정 캐릭터를 만듭니다</span></li>
+    <li><b>공감·유머 소재 발굴</b><span>직장인이 "내 얘기네" 하고 웃는 장면을 찾습니다</span></li>
+    <li><b>대본 작성</b><span>3초 안에 붙잡는 첫 장면과 30초 대본을 씁니다</span></li>
+    <li><b>더빙·효과음·영상 생성</b><span>목소리와 효과음을 입혀 영상을 자동으로 만듭니다</span></li>
+    <li><b>예약 자동 게시</b><span>정해진 시간에 인스타그램에 자동으로 올라갑니다</span></li>
+  </ol>
+  <p class="pi-note">우리 회사 홍보도 이렇게 자동화하고 싶다면 <a href="#contact" data-pcx="automation_contact">도입 문의하기 →</a></p>
   <div class="pi-reels">
       <div class="pi-reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Df8Ns7pAuth/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/Df8Ns7pAuth/" target="_blank" rel="noopener" data-pcx="insta_reel_1">인스타그램에서 이 릴스 보기 →</a></blockquote></div>
       <div class="pi-reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Df-ymVpibVe/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/Df-ymVpibVe/" target="_blank" rel="noopener" data-pcx="insta_reel_2">인스타그램에서 이 릴스 보기 →</a></blockquote></div>
