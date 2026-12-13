@@ -26,9 +26,15 @@ done = sum(1 for r in records if r["status"] in ("진행", "정기 운영"))
 repeat_orgs = len({r["org"] for r in records if r.get("repeat")})
 count_line = " · ".join(f"{s['title']} {len(by_sector[s['id']])}건" for s in sectors if by_sector[s["id"]])
 
+KPI = [("621회", "2026 강의 횟수", "기업·기관 강의 + 정기 온라인 수업"),
+       ("731시간+", "2026 AI 강의 누적 시간", "AI 강의 비중 97%"),
+       ("30+", "강의한 기관", "공공·금융·기업·대학·해외 연수"),
+       (f"{repeat_orgs}곳+", "재의뢰 고객", "같은 고객사가 다시 맡긴 곳")]
+main_recs = [r for r in records if r["status"] != "제안·협의"]
+prop_recs = [r for r in records if r["status"] == "제안·협의"]
 summary_text = (
-    f"피코쌤(김민구)이 진행했거나 의뢰받은 AI 교육·프레젠테이션 컨설팅 {total}건을 분야별로 정리한 기록입니다. "
-    f"{count_line}. 같은 고객사가 다시 맡긴 재의뢰 고객은 {repeat_orgs}곳입니다. "
+    "피코쌤(김민구)의 2026년 AI 강의 621회(기업·기관 강의와 정기 온라인 수업 포함) 가운데 대표 사례를 분야별로 정리했습니다. "
+    "공공기관·지자체, 금융·보험사, 제조·콘텐츠 기업과 상공회의소, 대학, 해외 초청연수에서 어떤 과제로 AI 교육과 프레젠테이션 컨설팅을 의뢰했는지 대상과 함께 보여줍니다. "
     "고객사 보호를 위해 기관명은 업종·지역으로만 표기합니다."
 )
 
@@ -38,6 +44,8 @@ def card(r):
     tags = [r["audience"], r["format"]]
     tag_html = "".join(f"<span>{e(t)}</span>" for t in tags if t)
     rep = '<span class="rp">재의뢰</span>' if r.get("repeat") else ""
+    if r.get("multi"):
+        rep += f'<span class="rp">{e(r.get("runs") or "반복 운영")}</span>'
     link = (f'<a class="svc" href="{e(r["service"])}">관련 서비스 보기 →</a>' if r.get("service") else "")
     return (
         '<article class="rec">'
@@ -49,12 +57,12 @@ def card(r):
 
 sections_html = []
 for s in sectors:
-    items = by_sector[s["id"]]
+    items = [r for r in by_sector[s["id"]] if r["status"] != "제안·협의"]
     if not items:
         continue
     sections_html.append(
         f'<section class="section" id="{s["id"]}"><div class="section-inner">'
-        f'<p class="eyebrow">{e(s["title"])} · {len(items)}건</p>'
+        f'<p class="eyebrow">{e(s["title"])} · {e(s["desc"])}</p>'
         f'<h2 class="section-title">{e(s["h2"])}</h2>'
         f'<div class="rec-grid">{"".join(card(r) for r in items)}</div></div></section>'
     )
@@ -64,7 +72,7 @@ def examples(sector_id, n=3):
 
 faqs = [
     ("피코쌤은 어떤 기관에서 AI 강의를 하나요?",
-     f"공공기관·지자체, 금융·보험사, 제조·콘텐츠 기업, 상공회의소, 대학, 해외 초청연수까지 다양합니다. 이 페이지에 정리된 기록은 {count_line}입니다."),
+     "공공기관·지자체(고위직 공무원·승진자·신입직원), 금융·보험사(영업점·영업조직·리더), 제조·콘텐츠·제약 기업과 상공회의소, 대학(교수·직원·학생), 해외 공무원 초청연수까지 30곳 이상에서 강의했습니다. 2026년 한 해 강의는 621회(정기 온라인 수업 포함)입니다."),
     ("공무원·공공기관 대상 AI 특강도 하나요?",
      f"네. 고위직 공무원, 1·2급 승진자, 신입직원까지 직급별로 진행합니다. 예: {examples('public')}."),
     ("금융·보험사 영업 조직 대상 AI 교육 사례가 있나요?",
@@ -80,14 +88,14 @@ ld = {
     "@context": "https://schema.org",
     "@graph": [
         {"@type": "WebPage", "@id": URL, "url": URL, "inLanguage": "ko",
-         "name": "강의·컨설팅 의뢰 기록 | 피코쌤", "description": summary_text,
+         "name": "2026 AI 강의 대표 사례 | 피코쌤", "description": summary_text,
          "dateModified": today,
          "about": {"@type": "Person", "@id": f"{SITE}/#person", "name": "피코쌤 (김민구)", "url": SITE},
          "mainEntity": {"@id": f"{URL}#records"}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "홈", "item": f"{SITE}/"},
-            {"@type": "ListItem", "position": 2, "name": "강의·의뢰 기록", "item": URL}]},
-        {"@type": "ItemList", "@id": f"{URL}#records", "name": "피코쌤 AI 교육·프레젠테이션 컨설팅 의뢰 기록",
+            {"@type": "ListItem", "position": 2, "name": "강의 대표 사례", "item": URL}]},
+        {"@type": "ItemList", "@id": f"{URL}#records", "name": "피코쌤 AI 교육·프레젠테이션 컨설팅 대표 사례",
          "numberOfItems": total,
          "itemListElement": [
              {"@type": "ListItem", "position": i + 1,
@@ -99,7 +107,12 @@ ld = {
     ],
 }
 
-nav_links = "".join(f'<a href="#{s["id"]}">{e(s["title"])} {len(by_sector[s["id"]])}</a>' for s in sectors if by_sector[s["id"]])
+nav_links = "".join(f'<a href="#{s["id"]}"><b>{e(s["title"])}</b> — {e(s["desc"])}</a>' for s in sectors if by_sector[s["id"]])
+prop_html = ""
+if prop_recs:
+    prop_html = ('<section class="section" id="proposals"><div class="section-inner">'
+                 '<p class="eyebrow">IN PROGRESS</p><h2 class="section-title">협의 중인 과정 제안</h2>'
+                 f'<div class="rec-grid">{"".join(card(r) for r in prop_recs)}</div></div></section>')
 
 page = f"""<!DOCTYPE html>
 <html lang="ko">
@@ -114,12 +127,12 @@ page = f"""<!DOCTYPE html>
   gtag('config', 'G-SDVHD2TD0K');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>강의·컨설팅 의뢰 기록 — 공공기관·금융·기업 AI 교육 사례 {total}건 | 피코쌤</title>
+<title>2026 AI 강의 621회 대표 사례 — 공공기관·금융·기업·대학 | 피코쌤</title>
 <meta name="description" content="{e(summary_text)}">
 <link rel="canonical" href="{URL}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="피코쌤 PCOSSAM">
-<meta property="og:title" content="누가, 어떤 과제로 피코쌤을 찾았나 — 의뢰 기록 {total}건">
+<meta property="og:title" content="누가, 어떤 과제로 피코쌤을 찾았나 — 2026 AI 강의 621회 대표 사례">
 <meta property="og:description" content="공공기관·지자체·금융·기업·대학의 AI 교육과 발표 컨설팅 사례를 분야별로 정리했습니다.">
 <meta property="og:url" content="{URL}">
 <meta property="og:image" content="{SITE}/assets/inline/pcossam-inline-07.jpg">
@@ -129,10 +142,14 @@ page = f"""<!DOCTYPE html>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>
 .hero h1,.hero .lead{{word-break:keep-all}}
-.rec-sum{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 0}}
+.hero{{grid-template-columns:1fr}}
+.hero>div{{max-width:1040px}}
+.hero .lead{{max-width:820px}}
+.rec-sum{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 0}}
 .rec-sum div{{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px}}
-.rec-sum b{{display:block;font-size:30px;font-weight:900;color:var(--gold-dark);line-height:1.1}}
-.rec-sum span{{font-size:13.5px;color:var(--muted)}}
+.rec-sum b{{display:block;white-space:nowrap;font-size:30px;font-weight:900;color:var(--gold-dark);line-height:1.1}}
+.rec-sum span{{display:block;margin-top:6px;font-size:14px;font-weight:700;color:var(--ink)}}
+.rec-sum small{{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}}
 .rec-jump{{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}}
 .rec-jump a{{font-size:14px;text-decoration:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--white)}}
 .rec-jump a:hover{{border-color:var(--gold)}}
@@ -152,7 +169,7 @@ page = f"""<!DOCTYPE html>
 .faq-list{{display:grid;gap:14px}}
 .faq-list .card h3{{font-size:16px;margin:0 0 8px}}
 .faq-list .card p{{margin:0}}
-@media(max-width:900px){{.rec-grid{{grid-template-columns:1fr}}.rec-sum div{{padding:12px}}.rec-sum b{{font-size:22px}}}}
+@media(max-width:900px){{.rec-grid{{grid-template-columns:1fr}}.rec-sum{{grid-template-columns:repeat(2,minmax(0,1fr))}}.rec-sum div{{padding:12px}}.rec-sum b{{font-size:22px}}}}
 </style>
 </head>
 <body>
@@ -162,14 +179,11 @@ page = f"""<!DOCTYPE html>
     <p class="eyebrow">LECTURE &amp; CONSULTING RECORDS</p>
     <h1>누가, 어떤 과제로 피코쌤을 찾았나</h1>
     <p class="lead">{e(summary_text)}</p>
-    <div class="rec-sum">
-      <div><b>{total}건</b><span>강의·컨설팅 의뢰 기록</span></div>
-      <div><b>{done}건</b><span>진행 완료·정기 운영</span></div>
-      <div><b>{repeat_orgs}곳</b><span>재의뢰 고객</span></div>
-    </div>
+    <div class="rec-sum">{"".join(f'<div><b>{e(v)}</b><span>{e(l)}</span><small>{e(n)}</small></div>' for v, l, n in KPI)}</div>
     <div class="rec-jump">{nav_links}</div>
   </div></section>
   {''.join(sections_html)}
+  {prop_html}
   <section class="section" id="faq"><div class="section-inner">
     <h2 class="section-title">자주 묻는 질문</h2>
     <div class="faq-list">{faq_html}</div>
@@ -185,4 +199,4 @@ page = f"""<!DOCTYPE html>
 """
 
 (ROOT / "index.html").write_text(page, encoding="utf-8")
-print(f"lectures/index.html 생성: {total}건 ({count_line}), 재의뢰 {repeat_orgs}곳")
+print(f"lectures/index.html 생성: 사례 {len(main_recs)} + 제안 {len(prop_recs)} ({count_line}), 재의뢰 {repeat_orgs}곳")
