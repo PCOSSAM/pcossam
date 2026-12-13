@@ -1597,6 +1597,8 @@ section { position: relative; }
   .pcnav{margin:4px 0 52px}
   .pcnav .pc-crs-head{margin-bottom:16px}
   .pcnav-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+  .pcnav-sm-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .pcnav-sm-row .pcnav-card.sm{grid-column:auto}
   .pcnav-card{grid-column:span 4;position:relative;display:flex;flex-direction:column;gap:6px;min-height:132px;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.04);color:var(--white);text-decoration:none;word-break:keep-all;transition:border-color .2s,background .2s,transform .2s}
   .pcnav-card:hover,.pcnav-card:focus-visible{border-color:var(--gold);background:rgba(200,151,58,.10);transform:translateY(-2px)}
   .pcnav-card .k{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--gold)}
@@ -1611,6 +1613,9 @@ section { position: relative; }
   .pcnav-card.sm:hover::after{transform:translate(3px,-50%)}
   @media(max-width:900px){
     .pcnav-card,.pcnav-card.sm{grid-column:span 6}
+    .pcnav-sm-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .pcnav-sm-row .pcnav-card.sm{grid-column:auto}
+    .pcnav-sm-row .pcnav-card.sm.wide{grid-column:1/-1}
     .pcnav-card{min-height:118px;padding:18px}
     .pcnav-card b{font-size:17px}
   }
@@ -1633,10 +1638,13 @@ section { position: relative; }
         <a class="pcnav-card" href="/services/presentation-coaching.html" data-pcx="grid_presentation"><span class="k">프레젠테이션</span><b>발표 코칭 · PT 컨설팅</b><span class="d">경쟁 PT·제안 발표를 설득력 있게</span></a>
         <a class="pcnav-card" href="#hero-packages" data-pcx="grid_ax"><span class="k">기업 AX 전환</span><b>AX 전환 패키지</b><span class="d">특강형 · 컨설팅형 · 풀패키지</span></a>
         <a class="pcnav-card" href="#wins" data-pcx="grid_wins"><span class="k">실적 · 후기</span><b>결과로 증명한 사례</b><span class="d">기업 교육 성과와 수강생 후기</span></a>
+        <div class="pcnav-sm-row">
+        <a class="pcnav-card sm wide" href="/lectures/" data-pcx="grid_lectures"><span class="ic" aria-hidden="true">📋</span><b>강의 대표 사례</b></a>
         <a class="pcnav-card sm" href="#free-resources" data-pcx="grid_free"><span class="ic" aria-hidden="true">🎁</span><b>무료 자료</b></a>
         <a class="pcnav-card sm" href="#instagram" data-pcx="grid_instagram"><span class="ic" aria-hidden="true">🤖</span><b>마케팅 자동화</b></a>
         <a class="pcnav-card sm" href="#blog" data-pcx="grid_blog"><span class="ic" aria-hidden="true">✍️</span><b>피코쌤의 글</b></a>
         <a class="pcnav-card sm" href="#faq" data-pcx="grid_faq"><span class="ic" aria-hidden="true">💬</span><b>자주 묻는 질문</b></a>
+        </div>
       </div>
     </div>
 
