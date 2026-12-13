@@ -122,6 +122,21 @@
   .fx-task small{display:block;font-size:12px;font-weight:800;color:var(--gold)}
   .fx-task b{display:block;font-size:15px;color:var(--black);margin:3px 0}
   .fx-task span{font-size:13.5px;color:#3a3a3a;line-height:1.6}
+  .mk-visual{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start;margin-top:20px}
+  .mk-visual.rev{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+  .mk-img{margin:0}
+  .mk-img img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}
+  .mk-img figcaption{margin-top:8px;font-size:12.5px;color:var(--muted);text-align:center}
+  .mk-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .mk-steps li,.mk-case .row{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border-radius:14px;padding:14px 16px}
+  .mk-steps .ch,.mk-case .ch{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:#4a4a4a;color:#fff;font-size:19px;font-weight:900}
+  .mk-steps b,.mk-case b{display:block;font-size:15.5px;color:var(--black);line-height:1.45}
+  .mk-steps p,.mk-case p{margin:6px 0 0;font-size:14px;line-height:1.65;color:#3a3a3a}
+  .mk-steps em{display:block;margin-top:8px;font-style:normal;font-size:13px;font-weight:800;color:var(--gold-dark)}
+  .mk-case{display:grid;gap:10px}
+  .mk-example{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line)}
+  .mk-sub{margin:26px 0 0;font-size:16px;font-weight:900;color:var(--black)}
+  .mk-example .mk-sub{margin-top:0}
   .fx-pkg{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:18px}
   .fx-day{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
   .fx-day small{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.06em}
@@ -140,7 +155,7 @@
   .cta-band h2{word-break:keep-all}
   .cta-band .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .cta-band .fx-mail{display:block;margin-top:14px;font-size:14px;opacity:.85}
-  @media(max-width:900px){.fx-pains,.fx-vids,.fx-meta{grid-template-columns:1fr}.fx-pkg{grid-template-columns:1fr}.fx-arrow{transform:rotate(90deg)}.fx-tasks,.fx-creds{grid-template-columns:1fr}}
+  @media(max-width:900px){.fx-pains,.fx-vids,.fx-meta{grid-template-columns:1fr}.fx-pkg{grid-template-columns:1fr}.fx-arrow{transform:rotate(90deg)}.fx-tasks,.fx-creds{grid-template-columns:1fr}.mk-visual,.mk-visual.rev{grid-template-columns:1fr}.mk-img{max-width:440px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -179,19 +194,60 @@
     <article class="fx-course" id="munkeom">
       <span class="no">과정 01</span>
       <h3>AI를 활용한 문제해결 과정(문검설책AI)</h3>
-      <p class="one"><strong>묻고, 검증하고, 설득하고, 책임진다.</strong> AI를 이미 쓰고 있는 조직이 실제 업무 과제 하나를 정의부터 1페이지 보고서·발표까지 끝까지 풀어봅니다. 금융권에서 특히 중요한 <strong>'검증'</strong> 단계에서는 같은 질문을 두 AI에 던져 답이 다른 지점과 출처를 확인합니다.</p>
+      <p class="one"><strong>묻고, 검증하고, 설득하고, 책임진다.</strong> AI를 이미 쓰고 있는 조직이 실제 업무 과제 하나를 정의부터 1페이지 보고서·발표까지 끝까지 풀어봅니다. 단계마다 답해야 할 질문 하나와 손에 남는 결과물이 정해져 있습니다.</p>
+
+      <div class="mk-visual">
+        <figure class="mk-img"><img src="images/munkeom-ai-4steps.jpg" alt="문검설책AI 4단계 — 문(問) 묻고: 무엇을 해결해야 하는가? 검(檢) 검증하고: 근거와 출처를 확인했는가? 설(說) 설득하고: 상대가 납득할 수 있는가? 책(責) 책임진다: 누가 결정하고 실행할 것인가?" width="1000" height="1000" loading="lazy"><figcaption>문검설책AI 4단계</figcaption></figure>
+        <ol class="mk-steps">
+          <li><span class="ch">문</span><div><b>묻고 — 무엇을 해결해야 하는가?</b><p>증상과 원인을 나누고 이슈트리로 쪼갭니다. AI에 묻기 전에 내 대안부터 적습니다.</p><em>결과물 · 핵심 원인 한 문장, 내 대안 목록</em></div></li>
+          <li><span class="ch">검</span><div><b>검증하고 — 근거와 출처를 확인했는가?</b><p>같은 질문을 두 AI에 던져 답이 다른 지점을 찾고, 금리·규정·수치는 출처와 기준일까지 확인합니다.</p><em>결과물 · 교차검증표, 확인 필요 목록</em></div></li>
+          <li><span class="ch">설</span><div><b>설득하고 — 상대가 납득할 수 있는가?</b><p>결론·근거·요청 순서로, 보고자가 없어도 읽히는 1페이지 보고서와 비교 슬라이드를 만듭니다.</p><em>결과물 · 1페이지 보고서, 대안 비교표</em></div></li>
+          <li><span class="ch">책</span><div><b>책임진다 — 누가 결정하고 실행할 것인가?</b><p>AI 결과물 중 내가 확인·책임질 부분을 밝히고, 담당자와 기한이 있는 실행 계획으로 끝냅니다.</p><em>결과물 · 책임 범위 선언, 현업 적용 계획</em></div></li>
+        </ol>
+      </div>
+
       <dl class="fx-meta">
         <div><dt>대상</dt><dd>AI를 업무에 쓰는 실무자·관리자, 보고·기획 담당자, 승진자</dd></div>
         <div><dt>시간</dt><dd>4시간 압축 · 7~8시간 기본(추천) · 16시간 프로젝트</dd></div>
         <div><dt>결과물</dt><dd>1페이지 보고서 + 대안 비교표 + 발표 슬라이드 + 현업 적용 계획</dd></div>
       </dl>
+
+      <div class="mk-example">
+        <p class="mk-sub">금융 현장에 적용하면 — 창구 반복 문의 줄이기</p>
+        <div class="mk-visual rev">
+          <figure class="mk-img"><img src="images/munkeom-ai-example-cs.jpg" alt="문검설책AI 실무 예시 — 반복되는 고객 문의 줄이기. 문: 왜 같은 문의가 반복될까? 검: AI 답변을 문의 기록과 대조한다. 설: 고객이 먼저 볼 안내 화면을 제안한다. 책: 담당자와 기한을 정해 실행한다." width="1000" height="1000" loading="lazy"><figcaption>실무 예시 · 반복되는 고객 문의 줄이기</figcaption></figure>
+          <div class="mk-case">
+            <div class="row"><span class="ch">문</span><div><b>증상이 아니라 원인을 묻는다</b><p>"문의가 많다"가 아니라 "왜 같은 질문이 반복될까?" 상품설명서는 있는데 고객이 찾지 못하는지, 앱 안내 문구가 헷갈리는지 원인을 한 문장으로 정의합니다.</p></div></div>
+            <div class="row"><span class="ch">검</span><div><b>AI 답을 실제 기록과 대조한다</b><p>AI가 제시한 원인을 비식별 처리한 문의 유형 기록과 비교합니다. 수수료·우대 조건처럼 틀리면 안 되는 내용은 공시 자료로 다시 확인합니다.</p></div></div>
+            <div class="row"><span class="ch">설</span><div><b>고객이 먼저 볼 안내를 제안한다</b><p>창구 대기 화면용 안내, 앱 FAQ 문구 수정, 60초 안내 영상 등 대안을 비교표로 정리해 1페이지로 보고합니다.</p></div></div>
+            <div class="row"><span class="ch">책</span><div><b>담당자와 기한을 정한다</b><p>누가, 언제까지, 어떤 지표(동일 문의 건수)로 효과를 확인할지 정하고, 준법 검토가 필요한 부분을 표시합니다.</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mk-sub">이런 과제로도 실습합니다</p>
       <div class="fx-tasks">
         <div class="fx-task"><small>고객 · 채널</small><b>비대면 가입 중도 이탈 줄이기</b><span>앱 가입 과정에서 고객이 멈추는 지점과 원인 정의</span></div>
-        <div class="fx-task"><small>영업점</small><b>창구 반복 문의 줄이기</b><span>같은 질문이 반복되는 원인과 먼저 보여줄 안내 제안</span></div>
         <div class="fx-task"><small>상품 · 영업</small><b>판매 부진 원인 보고</b><span>숫자 뒤의 원인을 이슈트리로 쪼개 1페이지로 보고</span></div>
         <div class="fx-task"><small>내부 업무</small><b>반복 보고 업무 줄이기</b><span>사라져도 되는 보고와 남겨야 할 보고 구분</span></div>
+        <div class="fx-task"><small>관리자 · 승진자</small><b>AI 초안 검토 기준 세우기</b><span>팀원이 AI로 만든 보고서를 어떻게 검증하고 승인할지 정리</span></div>
       </div>
-      <p class="ps-note">실습 과제는 기관이 제시한 과제를 우선 사용하며, 고객정보 없이 공개 자료와 비식별 가상 데이터로 진행합니다. 4단계 방법론과 커리큘럼 전체는 <a href="/services/ai-problem-solving-program.html">문검설책AI 과정 페이지</a>에서 볼 수 있습니다.</p>
+
+      <details class="fx-fold" data-fold="munkeom-7h"><summary>7시간 기본형 커리큘럼 보기</summary>
+        <div class="table-scroll"><table class="ps-table">
+          <thead><tr><th>모듈</th><th>시간</th><th>내용</th><th>사용 도구</th></tr></thead>
+          <tbody>
+            <tr><th>M1 왜 지금 '문제정의'인가</th><td>60분</td><td>AI로 빨라진 개인, 그대로인 조직 성과. 금융권 실습 과제 선정과 보안 원칙</td><td>강의</td></tr>
+            <tr><th><span class="stg">문</span>M2 좋은 문제 정의</th><td>60분</td><td>증상과 원인 분리, 이슈트리 작성, 핵심 원인 한 문장 정의</td><td>챗GPT · 제미나이</td></tr>
+            <tr><th><span class="stg">문</span>M3 내 생각 먼저, AI는 나중</th><td>50분</td><td>내 대안 나열 → 두 AI의 대안과 비교 → 근거 수집</td><td>챗GPT · 클로드</td></tr>
+            <tr><th><span class="stg">검</span>M4 쉽지만 틀리지 않게</th><td>60분</td><td>교차검증, 금리·규정·수치 출처 확인, 오류 체크리스트, 우선순위 결정</td><td>챗GPT · 클로드 · 제미나이</td></tr>
+            <tr><th><span class="stg">설</span>M5 판단을 위한 1페이지 보고서</th><td>60분</td><td>결론·근거·요청 순서의 1페이지 보고서와 대안 비교표</td><td>클로드</td></tr>
+            <tr><th><span class="stg">설</span>M6 이해를 위한 시각 자료</th><td>70분</td><td>비교 슬라이드·인포그래픽 제작 (선택: 60초 설득 영상)</td><td>챗GPT · 클로드 · 브루</td></tr>
+            <tr><th><span class="stg">책</span>M7 발표와 피드백</th><td>60분</td><td>조별 발표, '내가 책임질 부분' 선언, 현업 적용 계획</td><td>토의</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ps-note">실습 과제는 기관이 제시한 과제를 우선 사용하며, 고객정보 없이 공개 자료와 비식별 가상 데이터로 진행합니다. 평가 기준 예시와 방법론 전체는 <a href="/services/ai-problem-solving-program.html">문검설책AI 과정 페이지</a>에서 볼 수 있습니다.</p>
+      </details>
     </article>
 
     <article class="fx-course" id="video">
