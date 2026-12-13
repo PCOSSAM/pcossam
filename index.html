@@ -438,9 +438,11 @@
   .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 14px; font-weight: 500; transition: color 0.2s; }
   .nav-links a:hover { color: var(--accent); }
   .nav-links a { white-space: nowrap; }
+  .nav-links a.nav-munkeom { color: var(--black); font-weight: 800; }
+  .nav-links a.nav-munkeom sup { font-size: 9px; font-weight: 800; color: #fff; background: var(--gold); padding: 1px 5px; border-radius: 99px; margin-left: 3px; vertical-align: 6px; }
   @media (max-width: 1279px) { .nav-links { gap: 18px; } .nav-links a { font-size: 13px; } }
   @media (max-width: 1120px) { .nav-links { gap: 12px; } .nav-links a { font-size: 12.5px; } }
-  @media (min-width: 901px) and (max-width: 1060px) { .nav-links li:nth-child(8), .nav-links li:nth-child(9) { display: none; } }
+  @media (min-width: 901px) and (max-width: 1060px) { .nav-links li:nth-child(9), .nav-links li:nth-child(10) { display: none; } }
   .nav-cta {
     background: var(--accent); color: var(--white);
     padding: 8px 20px; border-radius: 6px; font-size: 14px; font-weight: 500;
@@ -1353,6 +1355,7 @@ section { position: relative; }
 <nav>
   <a href="#hero" class="nav-brand" style="font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:20px;letter-spacing:-0.5px;display:inline-flex;align-items:center;"><img src="assets/inline/pcossam-logo.png" alt="PCOSSAM 로고" style="height:28px;width:auto;object-fit:contain;vertical-align:middle;margin-right:6px;">PCOSSAM</a>
   <ul class="nav-links" id="navLinks">
+    <li><a href="#munkeom-launch" class="nav-munkeom" data-pcx="nav_munkeom">문검설책AI<sup>NEW</sup></a></li>
     <li><a href="#hot-courses" style="color:var(--gold);font-weight:700;" data-pcx="nav_ai_edu">AI 교육</a></li>
     <li><a href="#kuggg" data-pcx="nav_kuggg">초등AI</a></li>
     <li><a href="/services/presentation-coaching.html" data-pcx="nav_presentation">발표 코칭</a></li>
@@ -1714,12 +1717,12 @@ section { position: relative; }
         </article>
 
       </div>
-      <a href="/services/claude-courses.html" data-pcx="hero_claude_courses" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 0;padding:16px 20px;border:1.5px solid var(--gold);border-radius:12px;background:rgba(200,151,58,.08);text-decoration:none;color:inherit;">
-        <img src="/assets/brand/claude-logo.svg" alt="Claude 로고" width="28" height="28" style="width:28px;height:28px;flex:none;">
-        <span style="flex:1;min-width:200px;"><b style="color:var(--gold);font-size:13px;">NEW · 요즘 인기 과정</b><br><b style="font-size:16px;color:#fff;">클로드(Claude) 실무 과정 2종</b><br><span style="font-size:13px;color:rgba(255,255,255,.72);">직무 활용 5시간 · 캐릭터 홍보 영상 5시간 · 유료 구독 필수</span></span>
-        <span style="font-weight:700;color:var(--gold);white-space:nowrap;">커리큘럼 보기 →</span>
+      <a href="#munkeom-launch" data-pcx="hero_munkeom" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 0;padding:16px 20px;border:1.5px solid var(--gold);border-radius:12px;background:rgba(200,151,58,.08);text-decoration:none;color:inherit;">
+        <img src="/services/images/munkeom-ai-logo.jpg" alt="문검설책AI 로고" width="40" height="40" style="width:40px;height:40px;flex:none;border-radius:8px;">
+        <span style="flex:1;min-width:200px;"><b style="color:var(--gold);font-size:13px;">NEW · 요즘 인기 과정 · 2027 신규 런칭</b><br><b style="font-size:16px;color:#fff;">문검설책AI — AI 문제해결 교육</b><br><span style="font-size:13px;color:rgba(255,255,255,.72);">묻고 · 검증하고 · 설득하고 · 책임진다 · 4시간 · 7~8시간 · 16시간</span></span>
+        <span style="font-weight:700;color:var(--gold);white-space:nowrap;">과정 보기 →</span>
       </a>
-      <p class="pc-crs-note">※ 대상·시간에 맞춰 재구성할 수 있습니다. 기업 AX 전환 패키지(특강형·컨설팅형·풀패키지)는 <a href="#hero-packages" style="color:var(--gold);" data-pcx="hero_to_ax">아래에서 볼 수 있습니다 →</a></p>
+      <p class="pc-crs-note">※ 대상·시간에 맞춰 재구성할 수 있습니다. 기업 AX 전환 패키지(특강형·컨설팅형·풀패키지)는 <a href="#hero-packages" style="color:var(--gold);" data-pcx="hero_to_ax">아래에서 볼 수 있습니다 →</a> · <a href="/services/claude-courses.html" style="color:var(--gold);" data-pcx="hero_claude_courses">클로드(Claude) 실무 과정 2종 보기 →</a></p>
     </div>
   </div>
 
@@ -1749,6 +1752,52 @@ section { position: relative; }
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) closeModal(); });
 })();
 </script>
+</section>
+
+<!-- 2027 신규 과정 런칭: 문검설책AI -->
+<section id="munkeom-launch" aria-labelledby="munkeom-title">
+<style>
+#munkeom-launch{background:#f7f4ee;padding:72px 0 64px;word-break:keep-all}
+#munkeom-launch .mk-wrap{max-width:1120px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
+#munkeom-launch .mk-poster img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.12)}
+#munkeom-launch .mk-eyebrow{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.06em;color:#fff;background:#c8973a;padding:5px 13px;border-radius:99px;margin-bottom:14px}
+#munkeom-launch h2{font-size:2rem;font-weight:900;letter-spacing:-.025em;color:#0a0a0a;line-height:1.3;margin:0 0 6px}
+#munkeom-launch .mk-sub{font-size:1.05rem;font-weight:700;color:#5e5c57;margin:0 0 16px}
+#munkeom-launch .mk-lead{font-size:1rem;line-height:1.8;color:#2b2b2b;margin:0 0 20px}
+#munkeom-launch .mk-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px;padding:0;list-style:none}
+#munkeom-launch .mk-steps li{background:#fff;border:1px solid #e6e0d4;border-radius:12px;padding:13px 15px;display:flex;gap:12px;align-items:flex-start}
+#munkeom-launch .mk-steps b.ch{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:#2b2b2b;color:#fff;font-size:17px;font-weight:900}
+#munkeom-launch .mk-steps strong{display:block;font-size:15px;color:#0a0a0a}
+#munkeom-launch .mk-steps span{font-size:13.5px;color:#5e5c57;line-height:1.5}
+#munkeom-launch .mk-opts{font-size:14px;color:#5e5c57;margin:0 0 20px;line-height:1.7}
+#munkeom-launch .mk-opts b{color:#0a0a0a}
+#munkeom-launch .mk-cta{display:flex;gap:10px;flex-wrap:wrap}
+#munkeom-launch .mk-cta a{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none}
+#munkeom-launch .mk-cta .gold{background:#c8973a;color:#fff}
+#munkeom-launch .mk-cta .ghost{border:1.5px solid #0a0a0a;color:#0a0a0a}
+@media(max-width:900px){#munkeom-launch .mk-wrap{grid-template-columns:1fr;gap:28px}#munkeom-launch h2{font-size:1.6rem}}
+@media(max-width:520px){#munkeom-launch .mk-steps{grid-template-columns:1fr}}
+</style>
+<div class="mk-wrap">
+  <div class="mk-poster"><a href="/services/ai-problem-solving-program.html" data-pcx="munkeom_poster"><img src="/services/images/munkeom-ai-4steps.jpg" alt="문검설책AI — 피코쌤 독자 개발 AI 문제해결 전문 교육 프로그램. 문(問) 묻고: 무엇을 해결해야 하는가? 검(檢) 검증하고: 근거와 출처를 확인했는가? 설(說) 설득하고: 상대가 납득할 수 있는가? 책(責) 책임진다: 누가 결정하고 실행할 것인가?" width="1000" height="1000" loading="lazy"></a></div>
+  <div>
+    <span class="mk-eyebrow">2027 신규 과정 런칭</span>
+    <h2 id="munkeom-title">문검설책AI</h2>
+    <p class="mk-sub">피코쌤 독자 개발 AI 문제해결 교육 · AI 시대의 보고·발표·의사결정</p>
+    <p class="mk-lead">AI로 개인은 빨라졌는데, 조직의 성과는 왜 그대로일까요? 문검설책AI는 AI를 이미 쓰고 있는 조직이 <b>실제 과제 하나를 정의부터 1페이지 보고서·발표까지</b> 끝까지 풀어보는 교육입니다. 원칙은 하나, <b>내 생각 먼저, AI는 나중.</b></p>
+    <ul class="mk-steps">
+      <li><b class="ch">문</b><div><strong>묻고</strong><span>무엇을 해결해야 하는가?</span></div></li>
+      <li><b class="ch">검</b><div><strong>검증하고</strong><span>근거와 출처를 확인했는가?</span></div></li>
+      <li><b class="ch">설</b><div><strong>설득하고</strong><span>상대가 납득할 수 있는가?</span></div></li>
+      <li><b class="ch">책</b><div><strong>책임진다</strong><span>누가 결정하고 실행할 것인가?</span></div></li>
+    </ul>
+    <p class="mk-opts"><b>4시간 압축형 · 7~8시간 기본형(추천) · 16시간 프로젝트형</b><br>기업이 제시한 실제 과제로 실습하고, 보고서·비교표·발표자료를 결과물로 남깁니다.</p>
+    <div class="mk-cta">
+      <a class="gold" href="#contact" data-service-target="문검설책AI (AI 문제해결 교육)" data-pcx="munkeom_contact">이 과정 문의하기</a>
+      <a class="ghost" href="/services/ai-problem-solving-program.html" data-pcx="munkeom_page">커리큘럼·비용 보기 →</a>
+    </div>
+  </div>
+</div>
 </section>
 
 <!-- 마케팅 자동화 (인스타그램 운영 사례) -->
